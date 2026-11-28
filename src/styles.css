@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&family=Outfit:wght@400;500;600&display=swap");
+@import "katex/dist/katex.min.css";
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #101612;
+  --color-surface: #18211c;
+  --color-surface-2: #222c25;
+  --color-fg: #eef3ea;
+  --color-muted: #93a196;
+  --color-line: #2e3b33;
+  --color-brass: #e4a84a;
+  --color-brass-ink: #1c1406;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, georgia, serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-brass-ink);
+  }
+}
+
+.orb {
+  width: 5.75rem;
+  height: 5.75rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-brass) 72%, transparent);
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-brass) 32%, transparent), transparent 62%),
+    var(--color-bg);
+  box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--color-brass) 14%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .orb {
+    width: 7.25rem;
+    height: 7.25rem;
+    box-shadow: inset 0 0 0 7px color-mix(in srgb, var(--color-brass) 14%, transparent);
+  }
+}
+
+.orb.live {
+  box-shadow:
+    inset 0 0 0 7px color-mix(in srgb, var(--color-brass) 28%, transparent),
+    0 0 0 10px color-mix(in srgb, var(--color-brass) 16%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orb.live {
+    animation: aria-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes aria-pulse {
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 0.875rem;
+}
+
+.bars i {
+  display: block;
+  width: 3px;
+  height: 35%;
+  background: var(--color-brass);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bars.live i {
+    animation: aria-bar 0.85s ease-in-out infinite alternate;
+  }
+
+  .bars.live i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .bars.live i:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+
+  .bars.live i:nth-child(4) {
+    animation-delay: 0.08s;
+  }
+}
+
+@keyframes aria-bar {
+  from {
+    height: 30%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+.blotter {
+  background:
+    radial-gradient(140px 140px at 50% 38%, color-mix(in srgb, var(--color-brass) 16%, transparent), transparent 72%),
+    var(--color-surface);
+}
